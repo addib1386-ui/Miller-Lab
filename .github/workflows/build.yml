@@ -24,14 +24,15 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install kivy pyinstaller
+          python -m pip install "kivy[base]" pyinstaller
 
       - name: Build EXE
         run: |
-          python -m PyInstaller --noconfirm --clean --onedir --windowed --name MillerLab --collect-all kivy MillerLab_2_9_Desktop.py
+          python -m PyInstaller --noconfirm --clean --onedir --windowed --name MillerLab MillerLab_2_9_Desktop.py
 
       - name: Upload EXE
         uses: actions/upload-artifact@v4
         with:
           name: MillerLab-Windows
           path: dist/MillerLab/
+
