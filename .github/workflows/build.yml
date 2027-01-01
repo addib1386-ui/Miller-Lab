@@ -1,0 +1,37 @@
+
+name: Build Miller Lab EXE
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'MillerLab_2_9_Desktop.py'
+      - '.github/workflows/build.yml'
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install kivy pyinstaller
+
+      - name: Build EXE
+        run: |
+          python -m PyInstaller --noconfirm --clean --onedir --windowed --name MillerLab --collect-all kivy MillerLab_2_9_Desktop.py
+
+      - name: Upload EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: MillerLab-Windows
+          path: dist/MillerLab/
